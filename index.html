@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gezegen Savunma | OYUNMABEDİ</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- SPLASH EKRANI -->
+    <div id="splash-screen">
+        <div class="glass-panel">
+            <h1 class="title-pulse">OYUNMABEDİ</h1>
+            <p class="subtitle">oyunmabedi.netlify.app</p>
+            <button id="start-btn" class="cyber-btn hidden">UZAY BOŞLUĞUNA GİRİŞ YAP</button>
+        </div>
+    </div>
+
+    <!-- OYUN KANVASI -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- OYUN İÇİ ARAYÜZ -->
+    <div id="ui-layer" class="hidden">
+        <div id="top-bar">
+            <div id="health-container">
+                <div class="label">ÇEKİRDEK: <span id="hp-text">100/100</span></div>
+                <div class="bar-bg">
+                    <div id="hp-bar"></div>
+                </div>
+                <div id="shield-container" class="hidden" style="margin-top: 5px;">
+                    <div class="label" style="color:#0ff">KALKAN: <span id="shield-text">0/0</span></div>
+                    <div class="bar-bg">
+                        <div id="shield-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="stats-container">
+                <div class="stat">DALGA: <span id="wave-val" class="highlight">1</span></div>
+                <div class="stat">ALTIN: <span id="gold-val" class="gold-text">0</span></div>
+                <div class="stat">SKOR: <span id="score-val">0</span></div>
+            </div>
+        </div>
+
+        <div id="bottom-bar">
+            <div class="ulti-label">TAKVİYE BARI</div>
+            <div class="bar-bg ulti-bg">
+                <div id="ulti-bar"></div>
+            </div>
+            <div id="ulti-ready-text" class="hidden glitch-text">ULTİ HAZIR - BOŞLUK (SPACE) TUŞUNA BAS!</div>
+        </div>
+
+        <div id="wave-announcement" class="hidden">DALGA TEMİZLENDİ!</div>
+
+        <div id="comms-ui" class="hidden">
+            <div class="comms-header">Gelen İleti...</div>
+            <div class="comms-body glow-text">[Amiral-Gezgin]: Destek başarıyla tamamlandı Merkez, gerisi sende Komutan!
+                o7</div>
+        </div>
+    </div>
+
+    <!-- DURAKLATMA EKRANI -->
+    <div id="pause-screen" class="hidden">
+        <div class="pause-glass">
+            <h2 class="neon-title" style="color: var(--neon-blue);">SİSTEM DURAKLATILDI</h2>
+            <button id="resume-btn" class="cyber-btn" style="margin-top: 30px;">DEVAM ET (ESC / P)</button>
+        </div>
+    </div>
+
+    <!-- MARKET EKRANI -->
+    <div id="market-screen" class="hidden">
+        <div class="market-glass">
+            <h2 class="neon-title">YILDIZLARARASI MARKET</h2>
+            <div class="gold-display">Sermaye: <span id="market-gold" class="gold-text">0</span> Altın</div>
+            <div id="market-grid" class="market-grid">
+                <!-- Javascript ile doldurulacak -->
+            </div>
+            <button id="next-wave-btn" class="cyber-btn" style="margin-top: 20px;">DALGA'YA GERİ DÖN</button>
+        </div>
+    </div>
+
+    <!-- OYUN BİTİŞ EKRANI -->
+    <div id="game-over-screen" class="hidden">
+        <div class="go-glass">
+            <h1 class="glitch-text-large">UYKUDASIN, SİSTEM ÇÖKTÜ</h1>
+            <div class="go-stats">
+                <p>Ulaşılan Dalga: <span id="go-wave" class="highlight"></span></p>
+                <p>Yok Edilen Düşman: <span id="go-kills" class="highlight"></span></p>
+                <p>Toplam Skor: <span id="go-score" class="highlight"></span></p>
+            </div>
+            <button id="restart-btn" class="cyber-btn" style="margin-top: 30px;">SİSTEMİ YENİDEN BAŞLAT</button>
+        </div>
+    </div>
+
+    <!-- Ses Dosyaları (sentezlenmiş olacak ama js'den html5 audio context ile yapacağız) -->
+    <script src="game.js"></script>
+</body>
+
+</html>
